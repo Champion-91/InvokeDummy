@@ -9,6 +9,6 @@ namespace InvokeDummyIntermediate.Contract
 {
     public interface IIntermediate
     {
-        Task<User?> GetUserById(int id);
+        Task<UserDTO?> GetUserById(int id);
     }
 }

@@ -1,4 +1,5 @@
-﻿using InvokeDummyIntermediate.Service;
+﻿using InvokeDummyService.Model;
+using InvokeDummyIntermediate.Service;
 using InvokeDummyService.Contract;
 using Moq;
 using Xunit;
@@ -16,8 +17,10 @@ namespace InvokeDummyUnitTest
             mockAPI.Setup(x => x.GetUserById(2))
                    .ReturnsAsync(new User
                    {
-                       Id = 2,
-                       Name = "John"
+                       id = 2,
+                       userId = 4,
+                       title = "John",
+                       body="Hello there"
                    });
 
             var intermediate = new Intermediate(mockAPI.Object);
@@ -27,8 +30,19 @@ namespace InvokeDummyUnitTest
 
             // Assert
             Assert.NotNull(result);
-            Assert.Equal(2, result.Id);
-            Assert.Equal("John", result.Name);
+            Assert.Equal(2, result.id);
+            Assert.Equal(4, result.userId);
+            Assert.Equal("John", result.title);
+            Assert.Equal("Hello there", result.body);
+        }
+        [Fact]
+        public async Task GetUserById_InvalidID()
+        {
+            var mockAPI = new Mock<IInvokeAPI>();
+            mockAPI.Setup(x => x.GetUserById(2)).ReturnsAsync(new User());
+            var intermediate = new Intermediate(mockAPI.Object);
+            var result = await intermediate.GetUserById(13567);
+            Assert.Null(result);
         }
     }
 }

@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace InvokeDummyIntermediate.Model
 {
-    public class User
+    public class UserDTO
     {
         public int userId { get; set; }
         public int id { get; set; }

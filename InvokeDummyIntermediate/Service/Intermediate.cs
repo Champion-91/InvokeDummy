@@ -6,7 +6,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Text.Json;
-using System.Threading.Tasks;
 
 namespace InvokeDummyIntermediate.Service
 {
@@ -16,10 +15,13 @@ namespace InvokeDummyIntermediate.Service
         public Intermediate(IInvokeAPI invokeAPI) {
             _invokeAPI = invokeAPI;
         }
-        public async Task<User?>GetUserById(int id)
+        public async Task<UserDTO?> GetUserById(int id)
         {
+            if (id > 10) 
+                return null;
+
             var data = JsonSerializer.Serialize(await _invokeAPI.GetUserById(id));
-            return JsonSerializer.Deserialize<User>(data);
+            return JsonSerializer.Deserialize<UserDTO>(data);           
         }
     }
 }
