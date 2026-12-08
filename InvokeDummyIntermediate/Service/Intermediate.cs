@@ -17,7 +17,7 @@ namespace InvokeDummyIntermediate.Service
         }
         public async Task<UserDTO?> GetUserById(int id)
         {
-            if (id > 10) 
+            if (id > 10 || id == 0) 
                 return null;
 
             var data = JsonSerializer.Serialize(await _invokeAPI.GetUserById(id));
